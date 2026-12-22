@@ -1,0 +1,16 @@
+first_name: Azamat
+last_name: Kassimbekov
+description: PhD researcher in Applied Mathematics at CERMICS, École des Ponts. # shown in Google
+icon: 😺
+url: https://azaksm.github.io
+navbar_enabled: false
+exclude: [README.md, Gemfile, Gemfile.lock]
+
+# Essays: every file in _extras/ becomes a page, listed on /extras/
+collections:
+  extras:
+    output: true
+    permalink: /extras/:name/
+defaults:
+  - scope: { path: "", type: extras }
+    values: { layout: default }

@@ -1,0 +1,323 @@
+/* ===== Settings: change sizes and colors here ===== */
+:root {
+  --text-font: "Fira Code", "SF Mono", Menlo, monospace;
+
+  /* Weights: any value from 300 to 700 */
+  --text-weight: 400;
+  --bold-weight: 500;
+  --heading-weight: 600;
+
+  /* Sizes (1rem = 16px) */
+  --text-size: 1rem;
+  --title-size: 2rem; /* your name */
+  --section-size: 1.5rem; /* # Section */
+  --subsection-size: 1.2rem; /* ## Subsection */
+  --small-heading-size: 1.05rem; /* ### Small heading */
+  --section-gap: 2rem; /* space above each section */
+  --line-height: 1.7;
+  --letter-spacing: 0.02em; /* negative = tighter */
+  --heading-spacing: -0.02em;
+  --code-spacing: 0.1em; /* `code` and the email box */
+  --page-width: 900px;
+
+  /* Colors: Borealis Light, with the old site's background, soft purple and footer */
+  --bg: #fefefe;
+  --bg-alt: #f4f3f0;
+  --border: #e4e1dc;
+  --fg: #394459;
+  --fg-muted: #5d6779;
+  --plum: #8e5680; /* Borealis #96407a, softened */
+  --soft-purple: #b48ead;
+  --slate-blue: #4b6985; /* from the old site */
+  --blue: #1d559e;
+  --teal: #0d6f78;
+  --selection: #b4a2d840;
+
+  /* Which color goes where */
+  --subtitle-color: var(--plum);
+  --title-color: var(--fg); /* your name */
+  --section-color: var(--plum); /* # Section */
+  --subsection-color: var(--slate-blue); /* ## Subsection */
+  --small-heading-color: var(--teal); /* ### Small heading */
+  --bold-color: #222b3b; /* --fg, darkened */
+  --link-color: var(--blue);
+  --link-hover-color: var(--plum);
+  --bullet-color: var(--soft-purple);
+  --footer-bg: #565665;
+  --footer-color: #c3c9ca;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  :root {
+    --text-size: 0.9375rem;
+    --title-size: 1.5rem;
+    --section-size: 1.3rem;
+    --subsection-size: 1.125rem;
+    --section-gap: 1.5rem;
+  }
+}
+
+/* ===== Page ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 70px; /* room for the footer */
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--text-weight) var(--text-size) / var(--line-height) var(--text-font);
+  letter-spacing: var(--letter-spacing);
+}
+
+main,
+nav {
+  max-width: calc(var(--page-width) + 30px);
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+main {
+  padding-top: 2rem;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: var(--heading-spacing);
+  line-height: 1.2;
+}
+
+h1 {
+  display: flow-root; /* keeps the line from running under the photo */
+  margin: var(--section-gap) 0 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--section-color);
+  font-size: var(--section-size);
+  font-weight: var(--heading-weight);
+}
+
+h1.title {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  color: var(--title-color);
+  font-size: var(--title-size);
+  font-weight: var(--text-weight);
+}
+
+h2 {
+  margin: 1.25rem 0 0.6rem;
+  color: var(--subsection-color);
+  font-size: var(--subsection-size);
+  font-weight: var(--heading-weight);
+}
+
+h3 {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--small-heading-color);
+  font-size: var(--small-heading-size);
+  font-weight: var(--heading-weight);
+}
+
+p {
+  margin: 0 0 1.1em;
+}
+
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+}
+
+li::marker {
+  color: var(--bullet-color);
+}
+
+strong {
+  font-weight: var(--bold-weight);
+}
+
+p strong,
+li strong {
+  color: var(--bold-color);
+}
+
+a strong {
+  color: inherit; /* bold links keep the link color */
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+code,
+pre {
+  background: var(--bg-alt);
+  font-family: var(--text-font);
+  font-size: 0.9rem;
+  letter-spacing: var(--code-spacing);
+}
+
+/* Little box around `code` */
+code {
+  padding: 0.2em 0.5em;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 0.75rem;
+}
+
+/* Wide formulas scroll instead of widening the page */
+mjx-container[display="true"] {
+  min-width: 0 !important; /* MathJax sets one on numbered equations */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Quotes, definitions, theorems */
+blockquote {
+  margin: 0 0 1.1em;
+  padding: 0.6rem 1rem;
+  border-left: 3px solid var(--soft-purple);
+  background: var(--bg-alt);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Dates */
+.meta {
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+.subtitle {
+  margin-top: -0.5rem; /* closer to your name */
+  color: var(--subtitle-color);
+  font-weight: var(--bold-weight);
+}
+
+.photo {
+  float: right;
+  width: 30%;
+  margin: 0 0 1rem 1rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16), 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 576px) {
+  .photo {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+}
+
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 6px 15px;
+  background: var(--footer-bg);
+  color: var(--footer-color);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+/* ===== Font files (one per alphabet, browsers only download the ones a page uses) ===== */
+/* cyrillic-ext */
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/fira-code-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/fira-code-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* greek-ext */
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/fira-code-greek-ext.woff2") format("woff2");
+  unicode-range: U+1F00-1FFF;
+}
+
+/* greek */
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/fira-code-greek.woff2") format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/fira-code-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/fira-code-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
