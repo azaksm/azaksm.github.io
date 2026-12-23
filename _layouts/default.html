@@ -10,7 +10,12 @@
     <link rel="preload" href="{{ '/assets/fonts/fira-code-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
     {%- if content contains '\(' or content contains '\[' %}
-    <script>MathJax = { tex: { tags: "ams" } };</script>
+    <script>
+      MathJax = {
+        loader: { load: ["[tex]/mathtools", "[tex]/color"] },
+        tex: { tags: "ams", packages: { "[+]": ["mathtools", "color"] } }
+      };
+    </script>
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
     {%- endif %}
   </head>
@@ -32,6 +37,10 @@
       <p class="meta"><a href="{{ '/extras/' | relative_url }}">extras</a> · {{ page.date | date: '%B %d, %Y' }}</p>
       {%- endif %}
       {% if page.photo %}<img class="photo" src="{{ page.photo | relative_url }}" alt="">{% endif %}
+      {%- if content contains '\(' or content contains '\[' %}
+      {%- capture macros %}{% include macros.tex %}{% endcapture %}
+      <div hidden>\({{ macros | escape }}\)</div>
+      {%- endif %}
       {{ content }}
     </main>
 

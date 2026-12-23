@@ -20,7 +20,28 @@ $$
 
 Then write \eqref{eq:langevin} to cite it.
 
-> **Definition.** A quote makes a box for definitions, theorems, or citations.
+# Theorems
+
+Use the names from your LaTeX preamble: `Th`, `Prop`, `Lem`, `Cor`, `Def`, `Ex`, `Nt`, `Con`, `Rem`, `Prob`.
+
+> The committor is $$ q(x) = \Pro_x(\tau_B < \tau_A) $$.
+{: .Def}
+
+> Let $$ \cL $$ be the generator. Then $$ q $$ solves
+>
+> $$
+> \begin{cases}
+> \cL q = 0 & \text{in } (A \cup B)^c, \\
+> q = 0 & \text{on } A, \\
+> q = 1 & \text{on } B.
+> \end{cases}
+> $$
+{: .Th title="Backward Kolmogorov"}
+
+> Apply Itô's formula to $$ q(X_t) $$ and take $$ \Exp_x $$.
+{: .proof}
+
+> A quote without a name is just a quote.
 
 ## Subsection
 

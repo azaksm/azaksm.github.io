@@ -1,6 +1,6 @@
 /* ===== Settings: change sizes and colors here ===== */
 :root {
-  --text-font: "Fira Code", "SF Mono", Menlo, monospace;
+  --text-font: "Fira Code", Menlo, monospace;
 
   /* Weights: any value from 300 to 700 */
   --text-weight: 400;
@@ -8,17 +8,17 @@
   --heading-weight: 600;
 
   /* Sizes (1rem = 16px) */
-  --text-size: 1rem;
+  --text-size: 1.25rem;
   --title-size: 2rem; /* your name */
   --section-size: 1.5rem; /* # Section */
   --subsection-size: 1.2rem; /* ## Subsection */
   --small-heading-size: 1.05rem; /* ### Small heading */
   --section-gap: 2rem; /* space above each section */
-  --line-height: 1.7;
+  --line-height: 1.8;
   --letter-spacing: 0.02em; /* negative = tighter */
   --heading-spacing: -0.02em;
   --code-spacing: 0.1em; /* `code` and the email box */
-  --page-width: 900px;
+  --page-width: 1000px;
 
   /* Colors: Borealis Light, with the old site's background, soft purple and footer */
   --bg: #fefefe;
@@ -43,6 +43,7 @@
   --link-color: var(--blue);
   --link-hover-color: var(--plum);
   --bullet-color: var(--soft-purple);
+  --theorem-color: #505050; /* the gray of your LaTeX bold */
   --footer-bg: #565665;
   --footer-color: #c3c9ca;
 }
@@ -50,8 +51,8 @@
 /* Phones */
 @media (max-width: 600px) {
   :root {
-    --text-size: 0.9375rem;
-    --title-size: 1.5rem;
+    --text-size: 1rem;
+    --title-size: 1.25rem;
     --section-size: 1.3rem;
     --subsection-size: 1.125rem;
     --section-gap: 1.5rem;
@@ -192,7 +193,7 @@ mjx-container[display="true"] {
   overflow-y: hidden;
 }
 
-/* Quotes, definitions, theorems */
+/* Quotes */
 blockquote {
   margin: 0 0 1.1em;
   padding: 0.6rem 1rem;
@@ -202,6 +203,62 @@ blockquote {
 
 blockquote > :last-child {
   margin-bottom: 0;
+}
+
+/* Theorems and co: a quote followed by {: .Th} or {: .Th title="Name"} */
+main {
+  counter-reset: theorem;
+}
+
+.Th { --kind: "Theorem"; }
+.Prop { --kind: "Proposition"; }
+.Lem { --kind: "Lemma"; }
+.Cor { --kind: "Corollary"; }
+.Def { --kind: "Definition"; }
+.Ex { --kind: "Example"; }
+.Nt { --kind: "Notation"; }
+.Con { --kind: "Conjecture"; }
+.Rem { --kind: "Remark"; }
+.Prob { --kind: "Problem"; }
+
+:is(.Th, .Prop, .Lem, .Cor, .Def, .Ex, .Nt, .Con, .Rem, .Prob)::before {
+  counter-increment: theorem;
+  content: counter(theorem) " " var(--kind);
+  display: block;
+  color: var(--theorem-color);
+  font-style: normal;
+  font-weight: var(--heading-weight);
+}
+
+:is(.Th, .Prop, .Lem, .Cor, .Def, .Ex, .Nt, .Con, .Rem, .Prob)[title]::before {
+  content: counter(theorem) " " var(--kind) " [" attr(title) "]";
+}
+
+:is(.Th, .Prop, .Lem, .Cor) {
+  font-style: oblique;
+}
+
+:is(.Th, .Prop, .Lem, .Cor)::before {
+  font-variant: small-caps;
+}
+
+.proof {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.proof > p:first-child::before {
+  content: "Proof. ";
+  color: var(--theorem-color);
+  font-weight: var(--heading-weight);
+}
+
+.proof::after {
+  content: "■";
+  display: block;
+  line-height: 1;
+  text-align: right;
 }
 
 img {

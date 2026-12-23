@@ -1,0 +1,82 @@
+{% raw %}
+% LaTeX commands for every page, from 00_PhD_TeX/math_commands.tex and preamble.tex.
+% Only math commands here: no \usepackage, no text or page layout.
+
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+
+% Bold math in gray
+\definecolor{GRAY}{RGB}{80,80,80}
+\let\origmathbf\mathbf
+\renewcommand{\mathbf}[1]{{\color{GRAY}\origmathbf{#1}}}
+
+% Colors
+\newcommand{\red}[1]{\textcolor{Maroon}{#1}}
+\newcommand{\green}[1]{\textcolor{OliveGreen}{#1}}
+\newcommand{\blue}[1]{\textcolor{Blue}{#1}}
+\newcommand{\gray}[1]{\textcolor{Gray}{#1}}
+\newcommand{\sepia}[1]{\textcolor{Sepia}{#1}}
+
+% Rewritten for the web: cases with a vertical bar, raised nabla, bm, and bbm for \mathbbm{1} only
+\renewenvironment{cases}{\left|\,\begin{lgathered}}{\end{lgathered}\right.}
+\renewcommand{\nabla}{\mathord{\raise{0.3ex}{\bigtriangledown}}}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\newcommand{\mathbbm}[1]{\mathrm{#1\mkern-4.5mu l}}
+
+% Norms
+\newcommand{\norm}[1]{\left\lVert #1 \vphantom{(} \right\rVert}
+\let\normm\norm
+\newcommand{\nnorm}[1]{{\vert\kern-0.25ex\vert\kern-0.25ex\vert #1 \vert\kern-0.25ex\vert\kern-0.25ex\vert}}
+
+% Number systems and common spaces
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\Tau}{\mathcal{T}}
+\newcommand{\cL}{{\mathcal{L}}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\Pro}{\mathbf{P}}
+\newcommand{\Exp}{\mathbf{E}}
+
+% Convergence and equality in distribution
+\newcommand{\conv}[2]{\underset{#1}{\xrightarrow{\;#2\;}}}
+\newcommand{\convw}[2]{\underset{#1}{\xrightharpoonup{\;#2\;}}}
+\newcommand{\eqd}{\stackrel{\mathrm{d}}{=}}
+
+% Map declaration: \MapDecl{f}{X}{Y}{x}{f(x)}
+\newcommand{\MapDecl}[5]{%
+  #1 :
+  \begin{array}{ccc}
+    #2 & \longrightarrow & #3 \\
+    #4 & \longmapsto & \displaystyle #5
+  \end{array}
+}
+
+% Differential operators and products
+\newcommand{\inp}[2]{\left( #1 \,\big|\, #2 \right)}
+\newcommand{\bra}[2]{\left\langle #1 \,\big|\, #2 \right\rangle}
+\newcommand{\sclp}[2]{\bigl\langle #1, #2 \bigr\rangle}
+\newcommand{\jp}[1]{\left\langle #1 \right\rangle}
+\newcommand{\Laplace}{\mathord{\bigtriangleup}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+% Operators (arg min and co are written so that MathJax spaces them correctly)
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Div}{\mathbf{div}}
+\DeclareMathOperator{\Curl}{\mathbf{curl}}
+\newcommand{\argmin}{\operatorname*{\mmlToken{mi}[mathvariant="normal"]{arg min}}}
+\newcommand{\argmax}{\operatorname*{\mmlToken{mi}[mathvariant="normal"]{arg max}}}
+\newcommand{\arginf}{\operatorname*{\mmlToken{mi}[mathvariant="normal"]{arg inf}}}
+\newcommand{\argsup}{\operatorname*{\mmlToken{mi}[mathvariant="normal"]{arg sup}}}
+{% endraw %}
