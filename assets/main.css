@@ -12,7 +12,7 @@
   --title-size: 2rem; /* your name */
   --section-size: 1.5rem; /* # Section */
   --subsection-size: 1.35rem; /* ## Subsection */
-  --small-heading-size: 1.05rem; /* ### Small heading */
+  --small-heading-size: 1.25rem; /* ### Small heading */
   --section-gap: 2rem; /* space above each section */
   --line-height: 1.8;
   --letter-spacing: 0.02em; /* negative = tighter */
@@ -51,10 +51,14 @@
 /* Phones */
 @media (max-width: 600px) {
   :root {
-    --text-size: 1rem;
+    --text-weight: 430; /* small text needs a bit more weight */
+    --bold-weight: 560;
+    --text-size: 0.925rem;
     --title-size: 1.5rem;
-    --section-size: 1.3rem;
-    --subsection-size: 1.125rem;
+    --section-size: 1.25rem;
+    --subsection-size: 1.1rem;
+    --small-heading-size: 1rem;
+    --line-height: 1.7;
     --section-gap: 1.5rem;
   }
 }
