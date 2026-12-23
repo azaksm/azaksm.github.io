@@ -11,7 +11,7 @@
   --text-size: 1.25rem;
   --title-size: 2rem; /* your name */
   --section-size: 1.5rem; /* # Section */
-  --subsection-size: 1.2rem; /* ## Subsection */
+  --subsection-size: 1.35rem; /* ## Subsection */
   --small-heading-size: 1.05rem; /* ### Small heading */
   --section-gap: 2rem; /* space above each section */
   --line-height: 1.8;
@@ -52,7 +52,7 @@
 @media (max-width: 600px) {
   :root {
     --text-size: 1rem;
-    --title-size: 1.25rem;
+    --title-size: 1.5rem;
     --section-size: 1.3rem;
     --subsection-size: 1.125rem;
     --section-gap: 1.5rem;
